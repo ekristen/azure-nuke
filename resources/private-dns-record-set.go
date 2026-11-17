@@ -83,7 +83,7 @@ func (l PrivateDNSRecordSetLister) List(ctx context.Context, o interface{}) ([]r
 						ID:     entity.ID,
 						Name:   entity.Name,
 						Zone:   zone.Name,
-						Type: ptr.String(path.Base(ptr.ToString(entity.Type))),
+						Type:   ptr.String(path.Base(ptr.ToString(entity.Type))),
 					}
 					if entity.Properties != nil {
 						recordSet.TTL = entity.Properties.TTL

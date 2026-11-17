@@ -127,12 +127,8 @@ func NewTenant( //nolint:gocyclo
 		}
 	}
 
-	if len(tenant.TenantIds) == 0 {
+	if !slices.Contains(tenant.TenantIds, tenant.ID) {
 		return nil, fmt.Errorf("tenant not found: %s", tenant.ID)
-	}
-
-	if tenant.TenantIds[0] != tenant.ID {
-		return nil, fmt.Errorf("tenant ids do not match")
 	}
 
 	return tenant, nil
